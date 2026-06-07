@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "project": {
+      "title": "Project",
+      "description": "An active agency project",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["In Progress", "Blocked", "Planning", "Completed"] },
+        "milestone": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "status", "milestone", "ownerId", "createdAt", "updatedAt"]
+    },
+    "note": {
+      "title": "Note",
+      "description": "Field notes",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "tag": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "title": { "type": "string" }
+      },
+      "required": ["content", "tag", "ownerId", "createdAt", "title"]
+    },
+    "visionAsset": {
+      "title": "Vision Asset",
+      "description": "Image/Link asset for the vision board",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["url", "title", "ownerId", "projectId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "project" },
+      "description": "User created projects"
+    },
+    "/notes/{noteId}": {
+      "schema": { "$ref": "note" },
+      "description": "User notes"
+    },
+    "/visionAssets/{assetId}": {
+      "schema": { "$ref": "visionAsset" },
+      "description": "Vision board images associated with a project"
+    }
+  }
+}
